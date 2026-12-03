@@ -69,3 +69,7 @@ Testing/
 
 #vscode
 **/.vscode/
+
+#binaries - hopefully this doesn't break anything
+**/bin/*
+!**/bin/data/

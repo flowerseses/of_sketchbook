@@ -1,18 +1,27 @@
 #include "ofApp.h"
+#include "ofAppRunner.h"
+#include "ofColor.h"
+#include "ofGraphics.h"
+#include "ofMath.h"
 
 //--------------------------------------------------------------
 void ofApp::setup(){
-
+    ofBackground(0,0,0);
+    ofSetBackgroundAuto(false);
+    ofSetFrameRate(10);
+    ofEnableAntiAliasing();
+    walker.set(ofRandomWidth(), ofRandomHeight());
 }
 
 //--------------------------------------------------------------
 void ofApp::update(){
-
+    walkerUpdate();
 }
 
 //--------------------------------------------------------------
 void ofApp::draw(){
-
+    //ofBackground(0,0,0,10);
+    walkerDraw();
 }
 
 //--------------------------------------------------------------
@@ -78,4 +87,14 @@ void ofApp::gotMessage(ofMessage msg){
 //--------------------------------------------------------------
 void ofApp::dragEvent(ofDragInfo dragInfo){ 
 
+}
+
+void ofApp::walkerUpdate() {
+    prev = walker;
+    walker.set(walker.x+ofRandom(-10, 10), walker.y+ofRandom(-10,10));
+}
+
+void ofApp::walkerDraw() {
+    ofSetColor(150, 150,150);
+    ofDrawLine(prev.x, prev.y, walker.x, walker.y);
 }

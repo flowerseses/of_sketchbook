@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ofMain.h"
+#include "ofVec2f.h"
 
 class ofApp : public ofBaseApp{
 
@@ -22,5 +23,14 @@ class ofApp : public ofBaseApp{
 		void windowResized(int w, int h) override;
 		void dragEvent(ofDragInfo dragInfo) override;
 		void gotMessage(ofMessage msg) override;
-		
+
+		void walkerDraw();
+		void walkerUpdate();
+		void vectorsBounceUpdate();
+		void vectorsBounceDraw();
+		void vectorAccelDraw();
+		void vectorAccelUpdate();
+
+		ofVec2f walker;
+		ofVec2f prev;
 };
