@@ -3,12 +3,17 @@
 #include "ofColor.h"
 #include "ofGraphics.h"
 #include "ofMath.h"
+#include <cstdio>
+#include <format>
+#include <iostream>
+#include <print>
+#include <string>
 
 //--------------------------------------------------------------
 void ofApp::setup(){
     ofBackground(0,0,0);
     ofSetBackgroundAuto(false);
-    ofSetFrameRate(10);
+    ofSetFrameRate(30);
     ofEnableAntiAliasing();
     walker.set(ofRandomWidth(), ofRandomHeight());
 }
@@ -20,8 +25,15 @@ void ofApp::update(){
 
 //--------------------------------------------------------------
 void ofApp::draw(){
-    //ofBackground(0,0,0,10);
     walkerDraw();
+    // TODO: make this an argument when running, add headless mode too. maybe uncap the framerate and set duration too?
+    sketchImg.grabScreen(0, 0, ofGetWidth(), ofGetHeight());
+    int framenum = ofGetFrameNum(); 
+    char buffer[5];
+    sprintf(buffer, "%04d", framenum);
+    string loc = std::format("frame{}.png", buffer);
+    std::cout << loc << "/n"; 
+    sketchImg.save(loc);
 }
 
 //--------------------------------------------------------------
@@ -95,6 +107,8 @@ void ofApp::walkerUpdate() {
 }
 
 void ofApp::walkerDraw() {
+    ofSetColor(0,0,0,5);
+    ofDrawRectangle(0, 0, ofGetWidth(), ofGetHeight());
     ofSetColor(150, 150,150);
     ofDrawLine(prev.x, prev.y, walker.x, walker.y);
 }

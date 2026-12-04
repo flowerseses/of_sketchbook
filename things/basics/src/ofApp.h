@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ofImage.h"
 #include "ofMain.h"
 #include "ofVec2f.h"
 
@@ -33,4 +34,6 @@ class ofApp : public ofBaseApp{
 
 		ofVec2f walker;
 		ofVec2f prev;
+
+		ofImage sketchImg;
 };
