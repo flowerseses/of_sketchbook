@@ -29,7 +29,7 @@ void ofApp::update(){
 //--------------------------------------------------------------
 void ofApp::draw(){
     walkerDraw();
-    // TODO: add headless mode if recording
+    // TODO: headless mode seems like it might not work - look into ofFbos?
     if (record) {
         sketchImg.grabScreen(0, 0, ofGetWidth(), ofGetHeight());
         int framenum = ofGetFrameNum();
