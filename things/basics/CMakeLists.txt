@@ -25,6 +25,16 @@ include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cma
 # set(APP_VERSION 1.0)
 # set(APP_BUILD 1)
 
+include(FetchContent)
+FetchContent_Declare(argparse
+  GIT_REPOSITORY https://github.com/p-ranav/argparse.git
+  GIT_TAG        v3.2
+  GIT_SHALLOW    TRUE)
+FetchContent_MakeAvailable(argparse)
+
 # sources come from src/, addons from addons.make; or list them:
 #   of_add_app(${OF_APP_NAME} ADDONS ofxGui ofxOsc)
 of_add_app(${OF_APP_NAME})
+
+target_link_libraries(${OF_APP_NAME} PRIVATE argparse)
+target_compile_features(${OF_APP_NAME} PRIVATE cxx_std_17)   # argparse requires C++17

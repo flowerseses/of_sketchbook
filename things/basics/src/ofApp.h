@@ -7,6 +7,11 @@
 class ofApp : public ofBaseApp{
 
 	public:
+
+		bool record = false;
+		int width = 400;
+		int height = 800;
+
 		void setup() override;
 		void update() override;
 		void draw() override;

@@ -13,7 +13,10 @@
 void ofApp::setup(){
     ofBackground(0,0,0);
     ofSetBackgroundAuto(false);
-    ofSetFrameRate(30);
+    // only set framerate if showing a window. otherwise, uncapped?
+    if (!record) {
+        ofSetFrameRate(30);
+    }
     ofEnableAntiAliasing();
     walker.set(ofRandomWidth(), ofRandomHeight());
 }
@@ -26,14 +29,15 @@ void ofApp::update(){
 //--------------------------------------------------------------
 void ofApp::draw(){
     walkerDraw();
-    // TODO: make this an argument when running, add headless mode too. maybe uncap the framerate and set duration too?
-    sketchImg.grabScreen(0, 0, ofGetWidth(), ofGetHeight());
-    int framenum = ofGetFrameNum(); 
-    char buffer[5];
-    sprintf(buffer, "%04d", framenum);
-    string loc = std::format("frame{}.png", buffer);
-    std::cout << loc << "/n"; 
-    sketchImg.save(loc);
+    // TODO: add headless mode if recording
+    if (record) {
+        sketchImg.grabScreen(0, 0, ofGetWidth(), ofGetHeight());
+        int framenum = ofGetFrameNum();
+        // TODO: fix the buffer here, allow for however many frames
+        string loc = std::format("frame{}.png", std::format("{:04d}", framenum));
+        std::cout << loc << "\n"; 
+        sketchImg.save(loc);
+    }
 }
 
 //--------------------------------------------------------------
