@@ -35,6 +35,7 @@ FetchContent_MakeAvailable(argparse)
 # sources come from src/, addons from addons.make; or list them:
 #   of_add_app(${OF_APP_NAME} ADDONS ofxGui ofxOsc)
 of_add_app(${OF_APP_NAME})
+#  src/Mover.cpp)
 
 target_link_libraries(${OF_APP_NAME} PRIVATE argparse)
 target_compile_features(${OF_APP_NAME} PRIVATE cxx_std_17)   # argparse requires C++17
